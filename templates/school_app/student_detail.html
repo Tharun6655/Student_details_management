@@ -1,0 +1,27 @@
+{% extends 'school_app/base.html' %}
+
+{% block content %}
+<div style="background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: flex; align-items: flex-start; gap: 30px;">
+    
+    <div style="flex-shrink: 0;">
+        <img src="{{ student.profile_pic.url }}" alt="{{ student.name }}" 
+             style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 3px solid #3498db;">
+    </div>
+
+    <div style="flex-grow: 1;">
+        <h1 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; margin-top: 0;">
+            {{ student.name }}
+        </h1>
+        <div style="line-height: 2;">
+            <p><strong>Roll Number:</strong> {{ student.roll_no }}</p>
+            <p><strong>Class:</strong> {{ student.get_student_class_display }}</p>
+            <p><strong>Section/Grade:</strong> {{ student.grade }}</p>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <a href="{% url 'student_list' %}" class="btn" style="background: #95a5a6;">← Back</a>
+            <a href="/admin/school_app/student/{{ student.id }}/change/" class="btn">Edit Information</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

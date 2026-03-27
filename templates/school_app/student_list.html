@@ -1,0 +1,36 @@
+{% extends 'school_app/base.html' %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1>Student Directory</h1>
+        <a href="/admin/school_app/student/add/" class="btn">+ Add Student</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Roll No</th>
+                <th>Full Name</th>
+                <th>Class</th> <th>Grade/Section</th>
+                <th style="text-align: center;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.roll_no }}</td>
+                <td>{{ student.name }}</td>
+                <td>Class {{ student.student_class }}</td> <td>{{ student.grade }}</td>
+                <td style="text-align: center;">
+                    <a href="{% url 'student_detail' student.pk %}" class="btn" style="font-size: 12px; background: #3498db;">View Info</a>
+                    <a href="{% url 'delete_student' student.pk %}" class="btn" style="font-size: 12px; background: #e74c3c;">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align:center; padding: 20px;">No students found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

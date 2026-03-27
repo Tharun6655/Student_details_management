@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Manager</title>
+    <style>
+        :root { --primary: #2c3e50; --accent: #3498db; --light: #f4f7f6; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--light); margin: 0; }
+        nav { background: var(--primary); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .container { padding: 2rem; max-width: 1000px; margin: auto; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: var(--accent); color: white; }
+        tr:hover { background-color: #f1f1f1; cursor: pointer; }
+        .btn { padding: 8px 16px; border-radius: 4px; text-decoration: none; background: var(--accent); color: white; transition: 0.3s; }
+        .btn:hover { opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <nav>
+        <h2>SchoolDB</h2>
+        <div>
+            <a href="{% url 'student_list' %}" style="color:white; text-decoration:none;">Dashboard</a>
+        </div>
+    </nav>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script>
+        // Simple JS to log clicks
+        console.log("School Management UI Loaded");
+    </script>
+</body>
+</html>
